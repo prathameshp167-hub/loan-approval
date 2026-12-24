@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card card-body col-md-5 mx-auto">
+  <h3>Register</h3>
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <input class="form-control mb-2" name="username" placeholder="Username" required>
+  <input class="form-control mb-2" type="password" name="password" placeholder="Password (8+ characters)" minlength="8" required>
+  <button class="btn btn-primary">Create account</button>
+  <a href="/login">Already registered? Log in</a>
+</form>
+{% endblock %}

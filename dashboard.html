@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Approved: {{ counts.Approved }} | Rejected: {{ counts.Rejected }}</h3>
+<div class="col-md-5 mx-auto"><canvas id="chart"></canvas></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById('chart'), {type: 'doughnut', data: {
+    labels: ['Approved', 'Rejected'],
+    datasets: [{data: [{{ counts.Approved }}, {{ counts.Rejected }}],
+                backgroundColor: ['#198754', '#dc3545']}]}});
+</script>
+{% endblock %}

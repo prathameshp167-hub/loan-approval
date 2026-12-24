@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+{% if saved %}
+<div class="alert alert-{{ 'success' if saved.status == 'Approved' else 'danger' }}">
+  <h4>{{ saved.status }}</h4>
+  Approval probability: {{ saved.probability }}%
+  <ol class="mb-0">{% for s in steps %}<li>{{ s }}</li>{% endfor %}</ol>
+</div>
+{% endif %}
+<form method="post" class="card card-body">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <label class="form-label">Applicant name</label>
+  <input class="form-control mb-2" name="name" maxlength="60" value="{{ v.get('name', '') }}" required>
+  {% for key, f in numbers.items() %}
+    <label class="form-label">{{ f[0] }}</label>
+    <input class="form-control mb-2" type="number" step="any" name="{{ key }}"
+           min="{{ f[1] }}" max="{{ f[2] }}" value="{{ v.get(key, '') }}" required>
+  {% endfor %}
+  <label class="form-label">Employment status</label>
+  <select class="form-select mb-3" name="employment">
+    {% for o in options %}<option {% if o == v.get('employment') %}selected{% endif %}>{{ o }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">Save and predict</button>
+</form>
+{% endblock %}
